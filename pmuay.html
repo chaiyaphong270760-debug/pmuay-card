@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #263c35, #607c62);
+    font-family: "Tahoma", sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    width: 350px;
+    max-width: 90%;
+    padding: 35px 25px;
+    text-align: center;
+    background: #fff9e9;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px #0005;
+    position: relative;
+    z-index: 2;
+    transition: 0.5s;
+}
+
+.card h1 {
+    color: #496b4b;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.heart {
+    font-size: 55px;
+    margin: 15px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.card p {
+    color: #555;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+button {
+    background: #527957;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #304e35;
+    transform: scale(1.05);
+}
+
+.message {
+    display: none;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message h2 {
+    color: #527957;
+    margin-bottom: 15px;
+}
+
+.signature {
+    color: #527957;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div id="cover">
+        <h1>Happy Father's Day</h1>
+
+        <div class="heart">❤️</div>
+
+        <p>
+            มีอะไรบางอย่าง<br>
+            อยากบอกพ่อจากใจ...
+        </p>
+
+        <button onclick="openCard()">
+            เปิดการ์ดเซอร์ไพรส์ 💌
+        </button>
+    </div>
+
+    <div class="message" id="message">
+        <h2>ถึงพ่อริน❤️</h2>
+
+        <div class="heart">💖</div>
+
+        <p>
+            ขอบคุณพ่อที่คอยดูแล<br>
+            คอยเป็นกำลังใจ และอยู่เคียงข้างลูกเสมอ<br><br>
+
+            อาจไม่ค่อยได้พูดคำนี้บ่อย ๆ<br>
+            แต่หนูอยากให้พ่อรู้ว่า<br>
+            หนูรักพ่อมากนะ ❤️<br><br>
+
+            ขอให้พ่อมีสุขภาพแข็งแรง<br>
+            มีความสุขในทุก ๆ วัน<br>
+            อยู่เป็นรอยยิ้มของหนูไปนาน ๆ
+        </p>
+
+        <div class="signature">
+            รักพ่อที่สุดในโลก
+            จาก ต้า ❤️
+        </div>
+
+        <button onclick="createHearts()">
+            ส่งความรักให้พ่อ 💕
+        </button>
+    </div>
+
+</div>
+
+<script>
+function openCard() {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("message").style.display = "block";
+    createHearts();
+}
+
+function createHearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+
+        heart.className = "floating";
+        heart.innerHTML = ["❤️", "💖", "💕", "💗"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+}
+</script>
+
+</body>
+</html>
